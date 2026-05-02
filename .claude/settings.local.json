@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --typescript --tailwind --app --src-dir --eslint --import-alias \"@/*\" --no-turbopack)",
+      "Read(//c/Users/Tyler/projects/**)",
+      "Bash(npx create-next-app@latest typeprompter-temp --typescript --tailwind --app --src-dir --eslint --import-alias \"@/*\" --no-turbopack --yes)",
+      "Bash(cp -r /c/Users/Tyler/projects/typeprompter-temp/. /c/Users/Tyler/projects/TypePrompter-app/)",
+      "Bash(rm -rf /c/Users/Tyler/projects/typeprompter-temp)",
+      "Bash(npm install *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
