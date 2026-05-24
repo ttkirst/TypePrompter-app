@@ -292,7 +292,7 @@ export default function TypingInterface({
 
       {/* ── Prompt display / typing area ── */}
       <div
-        className="relative cursor-text rounded-2xl border border-white/5 bg-zinc-900 p-6 sm:p-8"
+        className="relative cursor-text overflow-hidden rounded-2xl border border-white/5 bg-zinc-900 p-6 sm:p-8"
         onClick={() => inputRef.current?.focus()}
       >
         {/* Difficulty badge */}
@@ -313,7 +313,7 @@ export default function TypingInterface({
 
         {/* Character display */}
         <p
-          className="font-mono text-lg leading-relaxed tracking-wide select-none sm:text-xl"
+          className="break-words font-mono text-lg leading-relaxed tracking-wide select-none sm:text-xl"
           aria-label="Typing prompt"
         >
           {chars.map((char, i) => {
@@ -322,10 +322,11 @@ export default function TypingInterface({
             const isCorrect = isTyped && typed[i] === char;
             const isWrong = isTyped && typed[i] !== char;
 
+            // Only the cursor character needs relative positioning
             return (
               <span
                 key={i}
-                className={`relative ${
+                className={`${isCurrent ? "relative" : ""} ${
                   isCorrect
                     ? "text-white"
                     : isWrong
@@ -333,7 +334,7 @@ export default function TypingInterface({
                     : "text-gray-600"
                 }`}
               >
-                {/* Blinking cursor before current character */}
+                {/* Blinking cursor sits before the current character */}
                 {isCurrent && phase !== "done" && (
                   <span
                     aria-hidden
