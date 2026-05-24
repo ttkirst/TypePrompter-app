@@ -10,6 +10,8 @@ import {
 import Link from "next/link";
 import { saveSession } from "@/lib/actions/sessions";
 import type { Prompt } from "@/lib/prompts";
+import KeyboardDisplay from "./keyboard-display";
+import { getFingerForChar, FINGER_STYLES } from "@/lib/finger-map";
 
 type Phase = "idle" | "typing" | "done";
 
@@ -322,6 +324,11 @@ export default function TypingInterface({
             const isCorrect = isTyped && typed[i] === char;
             const isWrong = isTyped && typed[i] !== char;
 
+            // Finger underline color for the cursor character
+            const fingerHex = isCurrent && phase !== "done"
+              ? (FINGER_STYLES[getFingerForChar(char) ?? "thumb"]?.hex ?? null)
+              : null;
+
             // Only the cursor character needs relative positioning
             return (
               <span
@@ -334,11 +341,19 @@ export default function TypingInterface({
                     : "text-gray-600"
                 }`}
               >
-                {/* Blinking cursor sits before the current character */}
+                {/* Blinking cursor caret */}
                 {isCurrent && phase !== "done" && (
                   <span
                     aria-hidden
                     className="absolute -left-px top-0.5 h-[1.1em] w-0.5 animate-pulse rounded-full bg-emerald-400"
+                  />
+                )}
+                {/* Finger colour underline on current character */}
+                {fingerHex && (
+                  <span
+                    aria-hidden
+                    className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full"
+                    style={{ backgroundColor: fingerHex }}
                   />
                 )}
                 {char === " " && isWrong ? "·" : char}
@@ -369,6 +384,13 @@ export default function TypingInterface({
           </p>
         )}
       </div>
+
+      {/* ── Keyboard display ── */}
+      {phase !== "done" && (
+        <KeyboardDisplay
+          currentChar={typed.length < promptText.length ? promptText[typed.length] : null}
+        />
+      )}
 
       {/* ── Results panel ── */}
       {phase === "done" && results && (
